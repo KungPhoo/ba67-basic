@@ -155,6 +155,12 @@ int main(int argc, char** argv) {
                 printf("Render mode: Text Console\n");
             }
         }
+        if (args[i] == "--width") {
+            sets.winWidth = uint32_t(atoi(args[i + 1].c_str()));
+        }
+        if (args[i] == "--height") {
+            sets.winHeight = uint32_t(atoi(args[i + 1].c_str()));
+        }
         if (args[i] == "--crtemulation") {
             if (args[i + 1] == "true") {
                 sets.emulateCRT = true;
@@ -220,4 +226,6 @@ void printfHelp() {
     printf("               false        disable the CRT RGB emulation\n");
     printf("--demo         true         demo mode - slow typing\n");
     printf("               false        (default) normal mode\n");
+    printf("--width        n            Initial width of window\n");
+    printf("--height       n            Initial height of window\n");
 }

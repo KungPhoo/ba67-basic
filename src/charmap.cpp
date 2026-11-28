@@ -4,7 +4,7 @@
 #include "font-bitmap-data.h"
 
 CharMap::CharMap()
-    : ascii {} {
+    : ascii { } {
     unicode = new std::unordered_map<char32_t, CharBitmap>();
     init();
     createColorControlCodes();
@@ -879,9 +879,9 @@ void CharMap::init(char32_t from, char32_t to) {
 #if defined(_DEBUG) && defined(_WIN32)
     // export font
     #if 0
-    static bool mustExport=true;
-    if (mustExport){
-        mustExport=false;
+    static bool mustExport = true;
+    if (mustExport) {
+        mustExport = false;
         BDFExport bdf;
         pData = FontDataBits::getBits();
         bdf.writeBDF("BA67", pData, "C:\\Temp\\ba67.bdf", 8, 16);

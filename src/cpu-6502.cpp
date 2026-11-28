@@ -1743,6 +1743,11 @@ void CPU6502::printHeatMap() {
         }
         uint16_t line = getword();
         usedLines.set(line);
+
+        if (ptr >= nxt + 4) {
+            break; // the chain seems broken
+        }
+
         ptr = nxt;
     }
 

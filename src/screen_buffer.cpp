@@ -629,6 +629,26 @@ void ScreenBuffer::resetDefaultColors() {
     bool invert  = false;
     double phase = 0.0;
 
+    #if _DEBUG
+    std::vector<std::string> colnames = {
+        "Black",
+        "White",
+        "Red",
+        "Cyan",
+        "Purple",
+        "Green",
+        "Blue",
+        "Yellow",
+        "Orange",
+        "Brown",
+        "Light Red",
+        "Dark Grey",
+        "Grey",
+        "Light Green",
+        "Light Blue",
+        "Light Grey"
+    };
+    #endif
     for (int i = 0; i < 16; i++) {
         double y = luma(lumas[i]);
         double u = 0, v = 0;
@@ -651,7 +671,31 @@ void ScreenBuffer::resetDefaultColors() {
         double b = gamma_pepto(yuv2b(y, u));
 
         defineColor(i, crop(r), crop(g), crop(b));
+
+        #if _DEBUG
+        printf("%2X: %2X %2X %2X %s\n", i, int(crop(r)), int(crop(g)), int(crop(b)), colnames[i].c_str());
+        #endif
     }
+
+    /*
+    00: 20 20 20 Black
+    01: FF FF FF White
+    02: B8 4D 53 Red
+    03: 79 EB E3 Cyan
+    04: BE 50 CB Purple
+    05: 63 D3 57 Green
+    06: 4D 4B E3 Blue
+    07: FF FF 64 Yellow
+    08: BE 6C 38 Orange
+    09: 84 5C  5 Brown
+    0A: F2 80 86 Light Red
+    0B: 6C 6C 6C Dark Grey
+    0C: 98 98 98 Grey
+    0D: A9 FF 9D Light Green
+    0E: 88 85 FF Light Blue
+    0F: C7 C7 C7 Light Grey
+    */
+
 
 
     #endif

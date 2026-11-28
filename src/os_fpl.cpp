@@ -36,39 +36,43 @@ OsFPL::~OsFPL() {
 bool OsFPL::init(Basic* basic, SoundSystem* sound) {
     Os::init(basic, sound);
 
-    fplSettings settings;
-    fplSetDefaultSettings(&settings);
+    fplSettings fplSets;
+    fplSetDefaultSettings(&fplSets);
 
     // fplSetMaxLogLevel(fplLogLevel_All);
 
 
-    const int border            = 64;
-    settings.window.isResizable = true;
-    settings.window.windowSize  = { 640 + 2 * border, 400 + 2 * border };
-    StringHelper::strcpy(settings.window.title, "BA67 BASIC");
-    settings.window.fullscreenRefreshRate = 60;
-    settings.window.isFullscreen            = false;
-    settings.window.isScreenSaverPrevented  = true;
-    settings.window.isMonitorPowerPrevented = true;
+    const uint32_t border       = 64;
+    fplSets.window.isResizable = true;
+    fplSets.window.windowSize   = { 
+        this->settings.winWidth=0 ? this->settings.winWidth : (640 + 2 * border)
+        , this->settings.winHeight=0 ? this->settings.winHeight : (400 + 2 * border)
+    };
 
-    settings.video.isAutoSize             = false; // we resize ourself
+    StringHelper::strcpy(fplSets.window.title, "BA67 BASIC");
+    fplSets.window.fullscreenRefreshRate = 60;
+    fplSets.window.isFullscreen            = false;
+    fplSets.window.isScreenSaverPrevented  = true;
+    fplSets.window.isMonitorPowerPrevented = true;
 
-    settings.input.gamepad.detectionFrequency = 5000;
+    fplSets.video.isAutoSize = false; // we resize ourself
+
+    fplSets.input.gamepad.detectionFrequency = 5000;
 
 
     #if defined(BA67_GRAPHICS_ENABLE_OPENGL_ON)
     if (this->settings.renderMode == BA68settings::RenderMode::OpenGL) {
         // Use Legacy OpenGL (1.1)
-        settings.video.backend = fplVideoBackendType_OpenGL;
+        fplSets.video.backend = fplVideoBackendType_OpenGL;
         // settings.video.graphics.opengl.compabilityFlags = fplOpenGLCompabilityFlags_Legacy;
-        settings.video.graphics.opengl.compatibilityFlags = fplOpenGLCompatibilityFlags_Core;
-        settings.video.graphics.opengl.majorVersion     = 3;
-        settings.video.graphics.opengl.minorVersion     = 3;
-        settings.video.isVSync                          = true;
+        fplSets.video.graphics.opengl.compatibilityFlags = fplOpenGLCompatibilityFlags_Core;
+        fplSets.video.graphics.opengl.majorVersion       = 3;
+        fplSets.video.graphics.opengl.minorVersion       = 3;
+        fplSets.video.isVSync                            = true;
     } else
     #endif
     {
-        settings.video.backend = fplVideoBackendType_Software;
+        fplSets.video.backend = fplVideoBackendType_Software;
     }
     // settings.window.icons[0] // TODO: icons
     // settings.window.icons[0].data = icon16Data;
@@ -82,7 +86,7 @@ bool OsFPL::init(Basic* basic, SoundSystem* sound) {
     #endif
                 // fplInitFlags_Audio |
                 fplInitFlags_Window | fplInitFlags_Video | fplInitFlags_Gamepad,
-            &settings)) {
+            &fplSets)) {
         return false;
     }
 

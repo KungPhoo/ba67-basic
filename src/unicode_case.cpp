@@ -1,6 +1,7 @@
 // *******************************************************************************************
 // Function set for UTF StrLwr, StrUpr and case insensitive StrCmp and  StrStr
 // by Jan Bergström, Alphabet AB, 2021 Open source code
+// https://www.alphabet.se/download/UtfConv.c
 // 2021-10-21
 // *******************************************************************************************
 

@@ -33,6 +33,7 @@ public:
             OpenGL   = 2
         };
     };
+    uint32_t winWidth = 0, winHeight = 0; // initial window size
     RenderMode::Enum renderMode = RenderMode::Software;
     bool emulateCRT             = true;
     bool demoMode               = false; // slowly process the input buffer for creating videos
@@ -63,7 +64,7 @@ public:
 public:
     // --- SCREEN ---
     // Screen buffer
-    ScreenBuffer screen {};
+    ScreenBuffer screen { };
     virtual void presentScreen() = 0; // copy off-screen buffer to visible window
     virtual void setBorderColor(int colorIndex) { };
     virtual size_t getFreeMemoryInBytes() { return 122365; }
@@ -141,6 +142,10 @@ public:
         bool holdAltGr = false;
         bool holdCtrl  = false;
 
+        bool anyModifier() const {
+            return holdShift || holdAlt || holdAltGr || holdCtrl;
+        }
+
         void debug() const;
     };
 
@@ -157,11 +162,11 @@ public:
     virtual void putToKeyboardBuffer(Os::KeyPress key, bool applyBufferLimit = true);
 
     // get/set utf8 clipboard text data
-    virtual std::string getClipboardData() { return {}; }
+    virtual std::string getClipboardData() { return { }; }
     virtual void setClipboardData(const std::string utf8) { (void)utf8; };
     // show emoji keyboard and return selected codepoint(s)
     virtual std::vector<char32_t> emojiPicker() {
-        return {};
+        return { };
     }
 
 private:
@@ -175,10 +180,10 @@ public:
         std::bitset<32> buttons;
         struct DPad {
             int8_t x = 0, y = 0; // x and y axis -1,/0/1
-        } dpad = {};
+        } dpad = { };
         struct Analog {
             float x = 0.0f, y = 0.0f; // x and y axis [-1 .. 1.0]
-        } analogLeft = {}, analogRight = {};
+        } analogLeft = { }, analogRight = { };
     };
     virtual void updateGamepadState() { }
     virtual const GamepadState& getGamepadState(int index); // index 0..8
@@ -190,7 +195,7 @@ public:
         int x, y;
         uint8_t buttonBits; // 1:left 2:right 4:middle
     };
-    virtual MouseStatus getMouseStatus() { return {}; }
+    virtual MouseStatus getMouseStatus() { return { }; }
 
 public:
     // --- SOUND SYSTEM ---
@@ -233,8 +238,11 @@ public:
     D64 D64Img;
 
     // --- ENV ---
-    virtual std::string getEnv(const std::string& name) { return {}; }
-    virtual void setEnv(const std::string& name, const std::string& value) {(void)name; (void)value; }
+    virtual std::string getEnv(const std::string& name) { return { }; }
+    virtual void setEnv(const std::string& name, const std::string& value) {
+        (void)name;
+        (void)value;
+    }
 
 
 private:

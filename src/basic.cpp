@@ -1134,7 +1134,7 @@ void OPEN(Basic* basic, const std::vector<BA67::Value>& values) {
         throw BA67::Error(ErrorId::UNIMPLEMENTED_COMMAND);
 #endif
 
-        IPC::Options opt = {};
+        IPC::Options opt = { };
 
         std::string cmdpath(path);
         if (secondary < 0) {
@@ -3109,7 +3109,7 @@ std::vector<BA67::Value> Basic::evaluateExpression(const std::vector<Token>& tok
 }
 
 Basic::ArrayIndex Basic::indexFromValues(const std::vector<BA67::Value>& vals) {
-    ArrayIndex ai = {};
+    ArrayIndex ai = { };
     size_t i      = 0;
     for (auto& v : vals) {
         if (ValueIsOperator(v)) {
@@ -3280,7 +3280,7 @@ void Basic::handleMODULE(const std::vector<Token>& tokens) {
         it = modules.find(name);
     }
     if (it == modules.end()) {
-        modules[name] = {};
+        modules[name] = { };
         it            = modules.find(name);
     }
     moduleVariableStack.push_back(it);
@@ -3561,7 +3561,7 @@ void Basic::handleGET(const std::vector<Token>& tokens, bool waitForKeypress) {
 
             // Keyboard
             if (currentFileNo == 0) {
-                Os::KeyPress key {};
+                Os::KeyPress key { };
                 if (waitForKeypress) {
                     key = os->getFromKeyboardBuffer();
                     handleEscapeKey();
@@ -4856,7 +4856,7 @@ void Basic::readNextData(BA67::Value* pval, char valuePostfix) {
             // one empty data piece at the end of that line - which is not tokenized!
             // This way, we add an empty item.
             if (tokens.back().type == TokenType::COMMA) {
-                Token t {};
+                Token t { };
                 if (valuePostfix == '$') {
                     t.type              = TokenType::STRING;
                     t.valueForDebugging = "";
@@ -5280,6 +5280,10 @@ std::string Basic::inputLine(bool allowVertical) {
 
         auto key   = os->getFromKeyboardBuffer();
         auto mouse = os->getMouseStatus();
+        if (key.code == U'\x001b' && !key.anyModifier()) {
+            restoreColorsAndCursor(true);
+            throw Error(ErrorId::BREAK);
+        }
         if (key.code < 0x20 // windows sends $09 (ESC) and $10 when I press Ctrl+C, Ctrl+V
             && key.code != U'\b' && key.code != U'\n' && key.code != U'\r'
             && mouse.buttonBits == 0) {
@@ -5353,7 +5357,7 @@ std::string Basic::inputLine(bool allowVertical) {
                         StringHelper::replace(cliptext, "\r\n", "\n");
                         StringHelper::replace(cliptext, "\r", "\n");
 
-                        Os::KeyPress kp  = {};
+                        Os::KeyPress kp  = { };
                         kp.printable     = true;
                         const char* utf8 = cliptext.c_str();
                         for (;;) {
@@ -5621,7 +5625,7 @@ std::string Basic::inputLine(bool allowVertical) {
 
 
     auto crsr = os->screen.getCursorPos();
-    ScreenBuffer::Cursor istart {}, iend {};
+    ScreenBuffer::Cursor istart { }, iend { };
 
     std::u32string screenchars;
     if (allowVertical) {
